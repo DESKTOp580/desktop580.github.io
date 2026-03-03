@@ -91,9 +91,14 @@
     <h1>🎂 ¡Feliz cumpleaños Camila! 🎈</h1>
   </div>
 
-      // Establece la fecha objetivo: 14 de mayo de 2026 a las 00:00:00
-      const targetDate = new Date(2026, 4, 14, 0, 0, 0).getTime();
-    
+  <script>
+    const countdown = document.getElementById("countdown");
+    const message = document.getElementById("message");
+    const title = document.getElementById("title");
+
+    // Establece la fecha objetivo: 14 de mayo de 2026 a las 00:00:00
+const targetDate = new Date(2026, 4, 14, 0, 0, 0).getTime();
+
 const timer = setInterval(() => {
   const now = new Date().getTime();
   const distance = targetDate - now;
@@ -135,4 +140,5 @@ function launchDecorations() {
   </script>
 </body>
 </html>
+
 
