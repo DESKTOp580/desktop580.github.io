@@ -91,53 +91,48 @@
     <h1>🎂 ¡Feliz cumpleaños Camila! 🎈</h1>
   </div>
 
-  <script>
-    const countdown = document.getElementById("countdown");
-    const message = document.getElementById("message");
-    const title = document.getElementById("title");
+      // Establece la fecha objetivo: 14 de mayo de 2026 a las 00:00:00
+      const targetDate = new Date(2026, 4, 14, 0, 0, 0).getTime();
+    
+const timer = setInterval(() => {
+  const now = new Date().getTime();
+  const distance = targetDate - now;
 
-    // Establece la fecha objetivo para hoy a las 12 de la noche
-    const now = new Date();
-    const targetDate = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1, 0, 0, 0).getTime();
+  const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+  const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+  const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+  const seconds = Math.floor((distance % (1000 * 60)) / 1000);
 
-    const timer = setInterval(() => {
-      const now = new Date().getTime();
-      const distance = targetDate - now;
+  countdown.innerHTML = `${days}d ${hours}h ${minutes}m ${seconds}s`;
 
-      const days = Math.floor(distance / (1000 * 60 * 60 * 24));
-      const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-      const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
-      const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+  if (distance < 0) {
+    clearInterval(timer);
+    countdown.classList.add("hidden");
+    title.classList.add("hidden");
+    message.classList.remove("hidden");
+    launchDecorations();
+  }
+}, 1000);
 
-      countdown.innerHTML = `${days}d ${hours}h ${minutes}m ${seconds}s`;
+function launchDecorations() {
+  for (let i = 0; i < 20; i++) {
+    const balloon = document.createElement("div");
+    balloon.classList.add("balloon");
+    balloon.style.left = `${Math.random() * 100}vw`;
+    balloon.style.backgroundColor = `hsl(${Math.random() * 360}, 70%, 60%)`;
+    balloon.style.animationDuration = `${4 + Math.random() * 4}s`;
+    document.body.appendChild(balloon);
+  }
 
-      if (distance < 0) {
-        clearInterval(timer);
-        countdown.classList.add("hidden");
-        title.classList.add("hidden");
-        message.classList.remove("hidden");
-        launchDecorations();
-      }
-    }, 1000);
-
-    function launchDecorations() {
-      for (let i = 0; i < 20; i++) {
-        const balloon = document.createElement("div");
-        balloon.classList.add("balloon");
-        balloon.style.left = `${Math.random() * 100}vw`;
-        balloon.style.backgroundColor = `hsl(${Math.random() * 360}, 70%, 60%)`;
-        balloon.style.animationDuration = `${4 + Math.random() * 4}s`;
-        document.body.appendChild(balloon);
-      }
-
-      for (let i = 0; i < 10; i++) {
-        const flower = document.createElement("div");
-        flower.classList.add("flower");
-        flower.style.left = `${Math.random() * 100}vw`;
-        flower.style.animationDuration = `${5 + Math.random() * 4}s`;
-        document.body.appendChild(flower);
-      }
-    }
+  for (let i = 0; i < 10; i++) {
+    const flower = document.createElement("div");
+    flower.classList.add("flower");
+    flower.style.left = `${Math.random() * 100}vw`;
+    flower.style.animationDuration = `${5 + Math.random() * 4}s`;
+    document.body.appendChild(flower);
+  }
+}
   </script>
 </body>
 </html>
+
